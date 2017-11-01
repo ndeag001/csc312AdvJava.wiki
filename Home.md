@@ -1,7 +1,8 @@
 Welcome to the csc312AdvJava wiki!
 
 From Week4Lecture.java
-`public ArrayList<String> splitString( String str ) {
+`
+public ArrayList<String> splitString( String str ) {
 		
 	ArrayList<String> values = new ArrayList<String>();
 		
@@ -12,4 +13,5 @@ From Week4Lecture.java
 	}
 		
 	return values;
-}`
+}
+`
