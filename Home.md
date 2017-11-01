@@ -6,11 +6,15 @@ Pseudo code
 # Download order of letters: a1, b1, c1, d1, e1, a2, b2, etc.
 # i.e. pos=<column a-e><row 1-5>
 
-# Two arrays, each containing 5 string buffers.
 public TestAll:
+	for gameNum 1 to 3:
+		Game(gameNum)
+
+public Game:
+	# Two arrays, each containing 5 string buffers.
 	cols <StringBuffer> = array(5);
 	rows <StringBuffer> = array(5);
-        hmap = ... that hmap thing for the board ...
+        hmap = ... hmap thing for the board ...
 	for row=1 to row=5: # gets a1, b1, c1, d1, e1, then a2, b2, ... e5.
 		for col in "abcde":
 			L <Character> = getBoardLetter(row, col);
@@ -40,6 +44,10 @@ public String test_success(string_to_test, hmap):
 		return null;
 
         # Check if string is in hmap here.
+
+public void do_success( Str word ) {
+	System.out.println("Found the word:" + word);
+}
 ```
 From Week4Lecture.java
 
