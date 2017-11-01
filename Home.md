@@ -10,7 +10,7 @@ public TestAll:
 	for gameNum 1 to 3:
 		Game(gameNum)
 
-public Game:
+public void Game ( Integer gameNum ):
 	# Two arrays, each containing 5 string buffers.
 	cols <StringBuffer> = array(5);
 	rows <StringBuffer> = array(5);
