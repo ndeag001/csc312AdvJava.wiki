@@ -2,7 +2,7 @@ Welcome to the csc312AdvJava wiki!
 
 From Week4Lecture.java
 
-``
+```
 public ArrayList<String> splitString( String str ) {
 		
 	ArrayList<String> values = new ArrayList<String>();
@@ -15,4 +15,4 @@ public ArrayList<String> splitString( String str ) {
 		
 	return values;
 }
-``
+```
