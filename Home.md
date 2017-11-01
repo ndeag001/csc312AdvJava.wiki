@@ -58,6 +58,10 @@ new Thread(new Runnable() {
         //Do whatever
     }
 }).start();
+# Or...
+new Thread(() -> {
+    //Do whatever
+}).start();
 ```
 
 splitString
