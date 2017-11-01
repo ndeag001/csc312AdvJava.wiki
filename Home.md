@@ -14,7 +14,7 @@ public void Game ( Integer gameNum ):
 	# Two arrays, each containing 5 string buffers.
 	cols <StringBuffer> = array(5);
 	rows <StringBuffer> = array(5);
-        hmap = ... hmap thing for the board ...
+        hmap = ... hmap thing for the game solutions ...
 	for row=1 to row=5: # gets a1, b1, c1, d1, e1, then a2, b2, ... e5.
 		for col in "abcde":
 			L <Character> = getBoardLetter(row, col);
