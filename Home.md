@@ -50,19 +50,36 @@ public void do_success( Str word ) {
 }
 ```
 
-Concurrent URL downloads. Download all 25 positions x 3 games at once (75 requests).
+Concurrent URL downloads. Download all 25 positions for a game at once.
+This will reduce the game time as each download takes 2 seconds (success) or 15 seconds+retries (fail).
 ```
-# https://stackoverflow.com/questions/1842734/how-to-asynchronously-call-a-method-in-java#24110327
+private int numComplete = 0;
+private hmap
+private array row
+private array col
+// Since the threads are asynchronous, they will need to thread-safely access numComplete.
+// They will be updating the value (+1) then checking if the value==25.
+// If 25: All letters are downloaded. Call word-checking function.
+// Else: Do nothing.
+// "Safely" increment numComplete when done (i.e. public void synchronized processComplete).
+// For thread-safe see: https://stackoverflow.com/a/6324145
+// Threads: https://stackoverflow.com/a/24110327
 new Thread(new Runnable() {
     public void run() {
-        //Do whatever
+        // Call: getLetter(String url)
+        // Call: synchronized addLetterToArrays(Character letter)
+        // Call: synchronized checkLettersDownloaded()
+        //       Increments numComplete and checks if numComplete == 25.
     }
 }).start();
 # Or...
 new Thread(() -> {
-    //Do whatever
+    // Do ...
 }).start();
+
+
 ```
+
 
 splitString
 From Week4Lecture.java
