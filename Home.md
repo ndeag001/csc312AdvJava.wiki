@@ -49,6 +49,18 @@ public void do_success( Str word ) {
 	System.out.println("Found the word:" + word);
 }
 ```
+
+Concurrent URL downloads. Download all 25 positions x 3 games at once (75 requests).
+```
+# https://stackoverflow.com/questions/1842734/how-to-asynchronously-call-a-method-in-java#24110327
+new Thread(new Runnable() {
+    public void run() {
+        //Do whatever
+    }
+}).start();
+```
+
+splitString
 From Week4Lecture.java
 
 ```
