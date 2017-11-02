@@ -14,22 +14,27 @@ for (i=1;i<4;i++) {
   gb.solve();
 }
 ```
-5. ```GameBoard: main(gameNum) {
+4.
+```GameBoard: main(gameNum) {
   BoardSpot spots = [][]
   GameBoard.initialize()
-}```
-6. ```GameBoard: initialize() {
+}
+```
+5.
+```GameBoard: initialize() {
   for (i=0;i<6;i++) {
     for (j=0;j<6;j++) {
       addSpot(i, j);
     }
   }
-}```
-7. ```GameBoard: addSpot(row, column) {
+}
+```
+6.
+```GameBoard: addSpot(row, column) {
   spots[row][column] = new BoardSpot(row, column);
 }
 ```
-8. GameBoard.solve()
+7. GameBoard.solve()
 
 
 
