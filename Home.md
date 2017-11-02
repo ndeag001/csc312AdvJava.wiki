@@ -7,7 +7,8 @@ Consider: Each combination may be
 
 1. class BoardSpot, has numRow, numCol, letter="", BoardSpot.calculateOdds(), Boardspot.getLetter()
 2. class GameBoard, has a two-dimensional array BoardSpot [][] for its rows and columns.
-3. ```
+3.
+```
 for (i=1;i<4;i++) {
   GameBoard gb = new GameBoard(gameNum);
   gb.solve();
