@@ -3,8 +3,10 @@ Welcome to the csc312AdvJava wiki!
 Pseudo code.
 
 Note: Each spot on the board has a maximum of six combinations: horiz_1, horiz_2, horiz_3, vert_1, vert_2, vert_3.
-Consider: Each combination may be 
 
+Consider: One approach is to create a class called Combination. Then generate all of the combinations in the game. For example, spot 0,0 has two possible combinations. Each BoardSpot has a score which is the total number of possible words created using that spot. 
+
+The two-dimensional array approach:
 1. class BoardSpot, has numRow, numCol, letter="", BoardSpot.calculateOdds(), Boardspot.getLetter()
 2. class GameBoard, has a two-dimensional array BoardSpot [][] for its rows and columns.
 3.
