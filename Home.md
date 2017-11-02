@@ -1,6 +1,34 @@
 Welcome to the csc312AdvJava wiki!
 
-Pseudo code 
+Pseudo code.
+
+Note: Each spot on the board has a maximum of six combinations: horiz_1, horiz_2, horiz_3, vert_1, vert_2, vert_3.
+Consider: Each combination may be 
+
+1. class BoardSpot, has numRow, numCol, letter="", BoardSpot.calculateOdds(), Boardspot.getLetter()
+2. class GameBoard, has a two-dimensional array BoardSpot [][] for its rows and columns.
+3. ```for (i=1;i<4;i++) {
+  GameBoard gb = new GameBoard(gameNum);
+  gb.solve();
+}```
+5. ```GameBoard: main(gameNum) {
+  BoardSpot spots = [][]
+  GameBoard.initialize()
+}```
+6. ```GameBoard: initialize() {
+  for (i=0;i<6;i++) {
+    for (j=0;j<6;j++) {
+      addSpot(i, j);
+    }
+  }
+}```
+7. ```GameBoard: addSpot(row, column) {
+  spots[row][column] = new BoardSpot(row, column);
+}
+```
+8. GameBoard.solve()
+
+
 
 ```
 # Download order of letters: a1, b1, c1, d1, e1, a2, b2, etc.
