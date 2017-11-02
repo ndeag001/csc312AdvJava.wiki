@@ -4,7 +4,8 @@ Pseudo code.
 
 Note: Each spot on the board has a maximum of six combinations: horiz_1, horiz_2, horiz_3, vert_1, vert_2, vert_3.
 
-Consider: One approach is to create a class called Combination. Then generate all of the combinations in the game. For example, spot 0,0 has two possible combinations. Each BoardSpot has a score which is the total number of possible words created using that spot. 
+Consider: One approach is to create a class called Combination. Then generate all of the combinations in the game. For example, spot 0,0 has two possible combinations. Each BoardSpot has a score which is the total number of possible words created using the combinations attached to that spot. So 0,0 has two combinations. When empty the combination may be filled with N possible words (N=Number of words in the game). So 0,0 has a score of N+N.
+ 
 
 The two-dimensional array approach:
 1. class BoardSpot, has numRow, numCol, letter="", BoardSpot.calculateOdds(), Boardspot.getLetter()
