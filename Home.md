@@ -43,7 +43,7 @@ GameBoard: addSpot(row, column) {
 7. GameBoard.solve()
 
 
-
+=== Previous scratchwork ===
 ```
 # Download order of letters: a1, b1, c1, d1, e1, a2, b2, etc.
 # i.e. pos=<column a-e><row 1-5>
