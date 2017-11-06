@@ -1,7 +1,7 @@
 Welcome to the csc312AdvJava wiki!
 
 Pseudo code.
-
+```
 words <- getWords()
 HashMap<String, String> WordsHashMap <- words // To hold all words.
 HashMap<String, String> wordPartsHashMap <- words // To hold all iterations of words.
@@ -32,7 +32,7 @@ position(row, column) in game:
 WordHashMap <- words
 WordPartsHashMap <- words # Forms all permutations of words, e.g. "j _ _", "j o _", "j o b", etc.
 List <BoardPosition> Board[][]
-
+```
 === Previous scratchwork ===
 Note: Each spot on the board has a maximum of six combinations: horiz_1, horiz_2, horiz_3, vert_1, vert_2, vert_3.
 
