@@ -75,7 +75,11 @@ for (numGame in range(1, 3)) {
   ArrayList<BoardPosition> ChangedBp = new ArrayList()
   for (bwc : TopBp.boardWordCombos) {
    solved = bwc.isSolved()
-   if (solved) break outerloop
+   if (solved) {
+    String d = "game"+gameNum+" word:"+bwc.toString()+" location:"+bwc.letters.get(0).pretty+"-"+bwc.letters.get(3).pretty
+    System.out.println(d)
+    break outerloop
+   }
    if (!bwc.isLegitimateWord()) {
     for (bp : bwc.letters) {
      bp.boardWordCombos.remove(bp)
