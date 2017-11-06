@@ -19,6 +19,34 @@ for (numGame in range(1, 3)) {
    BoardPosition n = new BoardPosition(row, col)
    board[i][j].add(n)
    n.BoardWordCombos = new ArrayList<BoardWordCombo>()
+ }}  
+   
+
+ # Initialize BoardWordCombos.
+ # Each position has up to six word combinations that may be formed.
+ for (row=0 to row=4) {
+  for (col=0 to col=4) {
+   if (row < 3) { // Rows 0-2 have down-facing combos.
+    BoardPosition bp1 = board[row][col].get(0)
+    BoardPosition bp2 = board[row+1][col].get(0)
+    BoardPosition bp3 = board[row+2][col].get(0)
+    BoardWordCombo bwc = new BWC(bp1, bp2, bp3, row, col)
+    boardWordCombos.add(bwc)
+    bp1.boardWordCombos.add(bwc)
+    bp2.boardWordCombos.add(bwc)
+    bp3.boardWordCombos.add(bwc)
+   }
+   if (col < 3) { // Cols 0-2 have across-facing combos.
+    BoardPosition bp4 = board[row][col].get(0)
+    BoardPosition bp5 = board[row][col+1].get(0)
+    BoardPosition bp6 = board[row][col+2].get(0)
+    BoardWordCombo bwc = new BWC(bp4, bp5, bp6, row, col)
+    boardWordCombos.add(bwc)
+    bp4.boardWordCombos.add(bwc)
+    bp5.boardWordCombos.add(bwc)
+    bp6.boardWordCombos.add(bwc)
+   }
+ }}
 
  # Initialize and fill the priority queue.
  for (BoardPosition bp : board) {
