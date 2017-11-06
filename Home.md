@@ -11,18 +11,32 @@ PriorityQueue<BoardPosition> boardPositionsQueue = new PriorityQueue<BoardPositi
 ArrayList<BoardWordCombo> boardWordCombos = new ArrayList<BoardWordCombo>(); // To hold all BoardWordCombos
 Boolean solved; // To hold boolean game over.
 
+# Initialize compare function.
+BoardComparator.compare = function(BoardPosition p1, BoardPosition p2) {
+ int score_p1 = p1.numWordCombos + p1.twoThirdsHeuristic
+ int score_p2 = p2.numWordCombos + p2.twoThirdsHeuristic
+ return (score_p1 > score_p2) ? -1 : 1;
+}
+
+# Game loop
 for (numGame in range(1, 3)) {
  solved = false
  # Initialize the board.
  for (row=0 to row=4) {
   for (col=0 to col=4) {
    BoardPosition n = new BoardPosition(row, col)
+   # Initialize a heuristic to use when this board position is the final letter missing in a three-letter word.
+   # Will be set to five to increase queue score.
+   n.twoThirdsHeuristic = 0
+   # Initialize BoardPosition BoardWordCombos list.
+   n.boardWordCombos = new ArrayList<BoardWordCombo>()
+   # Add BoardPosition to board list.
    board[i][j].add(n)
-   n.BoardWordCombos = new ArrayList<BoardWordCombo>()
  }}  
-   
 
- # Initialize BoardWordCombos.
+ # Initialize boardWordCombos global variable.
+ # For each new BoardWordCombo, add three BoardPositions.
+ # For each added BoardPosition, add the BoardWordCombo instance to BoardPosition's boardWordCombos array.
  # Each position has up to six word combinations that may be formed.
  for (row=0 to row=4) {
   for (col=0 to col=4) {
@@ -53,15 +67,14 @@ for (numGame in range(1, 3)) {
   boardPositionsQueue.add(bp)
  }
 
-position(row, column) in game:
- BoardPosition n <- new BoardPosition
-}
 
+```
+=== Previous scratchwork ===
+```
 WordHashMap <- words
 WordPartsHashMap <- words # Forms all permutations of words, e.g. "j _ _", "j o _", "j o b", etc.
 List <BoardPosition> Board[][]
 ```
-=== Previous scratchwork ===
 Note: Each spot on the board has a maximum of six combinations: horiz_1, horiz_2, horiz_3, vert_1, vert_2, vert_3.
 
 Consider: One approach is to create a class called Combination. Then generate all of the combinations in the game. For example, spot 0,0 has two possible combinations. Each BoardSpot has a score which is the total number of possible words created using the combinations attached to that spot. So 0,0 has two combinations. When empty the combination may be filled with N possible words (N=Number of words in the game). So 0,0 has a score of N+N.
