@@ -2,6 +2,38 @@ Welcome to the csc312AdvJava wiki!
 
 Pseudo code.
 
+words <- getWords()
+HashMap<String, String> WordsHashMap <- words // To hold all words.
+HashMap<String, String> wordPartsHashMap <- words // To hold all iterations of words.
+ArrayList<BoardPosition>[][] board = new ArrayList[5][5]; // To hold board.
+Comparator<BoardPosition> c = new BoardComparator(); // For priority queue to decide which position to reveal.
+PriorityQueue<BoardPosition> boardPositionsQueue = new PriorityQueue<BoardPosition>(25, c);
+ArrayList<BoardWordCombo> boardWordCombos = new ArrayList<BoardWordCombo>(); // To hold all BoardWordCombos
+Boolean solved; // To hold boolean game over.
+
+for (numGame in range(1, 3)) {
+ solved = false
+ # Initialize the board.
+ for (row=0 to row=4) {
+  for (col=0 to col=4) {
+   BoardPosition n = new BoardPosition(row, col)
+   board[i][j].add(n)
+   n.BoardWordCombos = new ArrayList<BoardWordCombo>()
+
+ # Initialize and fill the priority queue.
+ for (BoardPosition bp : board) {
+  boardPositionsQueue.add(bp)
+ }
+
+position(row, column) in game:
+ BoardPosition n <- new BoardPosition
+}
+
+WordHashMap <- words
+WordPartsHashMap <- words # Forms all permutations of words, e.g. "j _ _", "j o _", "j o b", etc.
+List <BoardPosition> Board[][]
+
+=== Previous scratchwork ===
 Note: Each spot on the board has a maximum of six combinations: horiz_1, horiz_2, horiz_3, vert_1, vert_2, vert_3.
 
 Consider: One approach is to create a class called Combination. Then generate all of the combinations in the game. For example, spot 0,0 has two possible combinations. Each BoardSpot has a score which is the total number of possible words created using the combinations attached to that spot. So 0,0 has two combinations. When empty the combination may be filled with N possible words (N=Number of words in the game). So 0,0 has a score of N+N.
