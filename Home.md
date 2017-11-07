@@ -76,7 +76,9 @@ for (numGame in range(1, 3)) {
    ChangedBp = []
    for (bwc : TopBp.boardWordCombos)
      solved = bwc.isSolved()
-     if (solved) endGame()
+     if (solved) {
+      endGame()
+      break outerloop
      if (!bwc.isLegitimateWordPart())
       for (bp : bwc.letters)
        bp.boardWordCombos.remove(bp)
