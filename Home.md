@@ -5,11 +5,6 @@ Pseudo code.
 words <- getWords()
 WordsHashMap <- words // To hold all words.
 wordPartsHashMap <- words // To hold all iterations of words.
-BoardPosition board[5][5]; // To hold board.
-Comparator<BoardPosition> c; // For priority queue to decide which position to reveal.
-PriorityQueue<BoardPosition> boardPositionsQueue;
-ArrayList<BoardWordCombo> boardWordCombos; // To hold all BoardWordCombos
-Boolean solved; // To hold boolean game over.
 
 # Initialize compare function.
 BoardComparator.compare = function(BoardPosition p1, BoardPosition p2) {
@@ -20,7 +15,12 @@ BoardComparator.compare = function(BoardPosition p1, BoardPosition p2) {
 
 # Game loop
 for (numGame in range(1, 3)) {
- solved = false
+ BoardPosition board[5][5]; // To hold board.
+ Comparator<BoardPosition> c; // For priority queue to decide which position to reveal.
+ PriorityQueue<BoardPosition> boardPositionsQueue;
+ ArrayList<BoardWordCombo> boardWordCombos; // To hold all BoardWordCombos
+ solved = false; // To hold boolean game over.
+
  # Initialize the board.
  for (row=0 to row=4) {
   for (col=0 to col=4) {
@@ -30,7 +30,7 @@ for (numGame in range(1, 3)) {
    n.twoThirdsHeuristic = 0
    # Initialize BoardPosition BoardWordCombos list.
    # Each board position will have between two and six BoardWordCombo elements in its list.
-   n.boardWordCombos = new ArrayList<BoardWordCombo>()
+   n.boardWordCombos = []
    # Add BoardPosition to board list.
    board[i][j].add(n)
  }}  
@@ -73,7 +73,7 @@ for (numGame in range(1, 3)) {
  while (!solved && boardPositionsQueue.size() > 0)
    BoardPosition TopBp <- boardPositionsQueue.remove()
    BoardPosition TopBp.getLetter()
-   ArrayList<BoardPosition> ChangedBp = new ArrayList()
+   ChangedBp = []
    for (bwc : TopBp.boardWordCombos)
      solved = bwc.isSolved()
      if (solved) endGame()
