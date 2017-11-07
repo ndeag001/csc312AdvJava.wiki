@@ -70,30 +70,22 @@ for (numGame in range(1, 3)) {
  
  # Solve loop
  outerloop:
- while (!solved && boardPositionsQueue.size() > 0) {
-  BoardPosition TopBp <- boardPositionsQueue.remove()
-  BoardPosition TopBp.getLetter()
-  ArrayList<BoardPosition> ChangedBp = new ArrayList()
-  for (bwc : TopBp.boardWordCombos) {
-   solved = bwc.isSolved()
-   if (solved) {
-    String d = "game"+gameNum+" word:"+bwc.toString()+" location:"+bwc.letters.get(0).pretty+"-"+bwc.letters.get(3).pretty
-    System.out.println(d)
-    break outerloop
-   }
-   if (!bwc.isLegitimateWord()) {
-    for (bp : bwc.letters) {
-     bp.boardWordCombos.remove(bp)
-     ChangedBp.add(bp)
-    }
-    if (bwc.oneLetterRemaining) {
-     bwc.lastLetter.twoThirdsHeuristic = 5
-    }
-   }
-  }
-  # Re-sort queue score of changed board positions.
-  boardPositionsQueue.re_sort(ChangedBp)
- }
+ while (!solved && boardPositionsQueue.size() > 0)
+   BoardPosition TopBp <- boardPositionsQueue.remove()
+   BoardPosition TopBp.getLetter()
+   ArrayList<BoardPosition> ChangedBp = new ArrayList()
+   for (bwc : TopBp.boardWordCombos)
+     solved = bwc.isSolved()
+     if (solved) endGame()
+     if (!bwc.isLegitimateWordPart())
+      for (bp : bwc.letters)
+       bp.boardWordCombos.remove(bp)
+       ChangedBp.add(bp)
+     if (bwc.oneLetterRemaining())
+      bwc.lastLetter.twoThirdsHeuristic = 5
+   # Re-sort queue score of changed board positions.
+   boardPositionsQueue.re_sort(ChangedBp)
+ 
 }
 ```
 Sample final output of a game that is complete.
