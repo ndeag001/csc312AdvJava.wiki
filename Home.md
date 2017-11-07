@@ -82,7 +82,7 @@ for (numGame in range(1, 3)) {
      if (!bwc.isLegitimateWordPart())
       for (bp : bwc.letters)
        bp.boardWordCombos.remove(bp)
-       ChangedBp.add(bp)
+       boardPositionsQueue.remove(bp)
      if (bwc.oneLetterRemaining())
       bwc.lastLetter.twoThirdsHeuristic = 5
    # Re-sort queue score of changed board positions.
