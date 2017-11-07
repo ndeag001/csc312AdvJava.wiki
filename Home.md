@@ -3,12 +3,12 @@ Welcome to the csc312AdvJava wiki!
 Pseudo code.
 ```
 words <- getWords()
-HashMap<String, String> WordsHashMap <- words // To hold all words.
-HashMap<String, String> wordPartsHashMap <- words // To hold all iterations of words.
-ArrayList<BoardPosition>[][] board = new ArrayList[5][5]; // To hold board.
-Comparator<BoardPosition> c = new BoardComparator(); // For priority queue to decide which position to reveal.
-PriorityQueue<BoardPosition> boardPositionsQueue = new PriorityQueue<BoardPosition>(25, c);
-ArrayList<BoardWordCombo> boardWordCombos = new ArrayList<BoardWordCombo>(); // To hold all BoardWordCombos
+WordsHashMap <- words // To hold all words.
+wordPartsHashMap <- words // To hold all iterations of words.
+BoardPosition board[5][5]; // To hold board.
+Comparator<BoardPosition> c; // For priority queue to decide which position to reveal.
+PriorityQueue<BoardPosition> boardPositionsQueue;
+ArrayList<BoardWordCombo> boardWordCombos; // To hold all BoardWordCombos
 Boolean solved; // To hold boolean game over.
 
 # Initialize compare function.
