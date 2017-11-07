@@ -29,6 +29,7 @@ for (numGame in range(1, 3)) {
    # Will be set to five to increase queue score.
    n.twoThirdsHeuristic = 0
    # Initialize BoardPosition BoardWordCombos list.
+   # Each board position will have between two and six BoardWordCombo elements in its list.
    n.boardWordCombos = new ArrayList<BoardWordCombo>()
    # Add BoardPosition to board list.
    board[i][j].add(n)
