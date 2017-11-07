@@ -91,13 +91,13 @@ for (numGame in range(1, 3)) {
 }
 ```
 Sample final output of a game that is complete.
-Numbers represent remaining # of board word combos that may be formed for a given position.
+Numbers represent remaining # of board word combos that may be formed for a given position. "o6" is 1 bwc + 5 bonus points for being the last letter missing in the word "zoo".
 ```
 game3 word:zoo location:b2-b4
-_1 B4 a1 _1 _2 
+_1 B0 a1 _1 _2 
 _3 z2 _1 E0 _2 
 c3 o1 c0 _1 e2 
-_2 o5 B0 _1 _1 
+_2 o6 B0 _1 _1 
 _2 _2 _3 _3 _1 
 ```
 === Previous scratchwork ===
