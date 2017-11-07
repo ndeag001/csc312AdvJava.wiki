@@ -5,6 +5,7 @@ Pseudo code.
 words <- getWords()
 WordsHashMap <- words // To hold all words.
 wordPartsHashMap <- words // To hold all iterations of words.
+Comparator<BoardPosition> c; // For priority queue to decide which position to reveal.
 
 # Initialize compare function.
 BoardComparator.compare = function(BoardPosition p1, BoardPosition p2) {
@@ -16,7 +17,6 @@ BoardComparator.compare = function(BoardPosition p1, BoardPosition p2) {
 # Game loop
 for (numGame in range(1, 3)) {
  BoardPosition board[5][5]; // To hold board.
- Comparator<BoardPosition> c; // For priority queue to decide which position to reveal.
  PriorityQueue<BoardPosition> boardPositionsQueue;
  ArrayList<BoardWordCombo> boardWordCombos; // To hold all BoardWordCombos
  solved = false; // To hold boolean game over.
