@@ -73,7 +73,7 @@ for (numGame in range(1, 3)) {
  while (!solved && boardPositionsQueue.size() > 0)
    BoardPosition TopBp <- boardPositionsQueue.remove()
    BoardPosition TopBp.getLetter()
-   ChangedBp = []
+   ChangedBp = [] # Unique set
    for (bwc : TopBp.boardWordCombos)
      solved = bwc.isSolved()
      if (solved) {
@@ -85,6 +85,7 @@ for (numGame in range(1, 3)) {
        ChangedBp.add(bp) # Create a list of BoardPositions which need to be re-sorted in queue.
      if (bwc.oneLetterRemaining())
       bwc.lastLetter.twoThirdsHeuristic = 5
+      ChangedBp.add(bwc.lastLetter)
    # Re-sort queue score of changed board positions.
    boardPositionsQueue.re_sort(ChangedBp)
  
