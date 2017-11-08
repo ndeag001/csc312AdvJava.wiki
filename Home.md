@@ -30,7 +30,6 @@ for numGame in range(1, 3):
   # Add BoardPosition to board list.
   board[i][j].add(n)
  
-
  # Initialize boardWordCombos global variable.
  # For each new BoardWordCombo, add three BoardPositions.
  # For each added BoardPosition, add the BoardWordCombo instance to BoardPosition's boardWordCombos array.
