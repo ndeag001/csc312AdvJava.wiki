@@ -4,7 +4,7 @@ Pseudo code.
 ```
 # Get words and create two hash maps for word and word-parts lookups.
 words <- getWords()
-WordsHashMap <- words // Holds all words.
+wordsHashMap <- words // Holds all words.
 wordPartsHashMap <- words // Holds permutations of all words.
 
 # Create a compare function for priority queue, to sort which position to try next.
