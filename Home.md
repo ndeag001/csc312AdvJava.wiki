@@ -3,30 +3,30 @@ Welcome to the csc312AdvJava wiki!
 Pseudo code.
 ```
 words <- getWords()
-WordsHashMap <- words // To hold all words.
-wordPartsHashMap <- words // To hold all iterations of words.
-Comparator<BoardPosition> BoardComparator.compare = function(BoardPosition p1, BoardPosition p2) {
- int score_p1 = p1.numWordCombos + p1.twoThirdsHeuristic
- int score_p2 = p2.numWordCombos + p2.twoThirdsHeuristic
- return (score_p1 > score_p2) ? -1 : 1;
+WordsHashMap <- words // Holds all words.
+wordPartsHashMap <- words // Holds permutations of all words.
+PriorityQueue.compare <- function(BoardPosition p1, BoardPosition p2) {
+ int score_p1 <- p1.numWordCombos + p1.twoThirdsHeuristic
+ int score_p2 <- p2.numWordCombos + p2.twoThirdsHeuristic
+ return (score_p1 > score_p2) ? -1 : 1
 }
 
 # Game loop
 for numGame in range(1, 3):
- BoardPosition board[5][5]; // To hold board.
- PriorityQueue<BoardPosition> boardPositionsQueue =  new PriorityQueue<BoardPosition>(25, BoardComparator);
- Array<BoardWordCombo> boardWordCombos; // To hold all BoardWordCombos
- solved = false; // To hold boolean game over.
+ board <- BoardPosition[5][5] // Empty. Array to hold board positions.
+ boardPositionsQueue <- new PriorityQueue<BoardPosition>(25) // Empty. Size = 25.
+ boardWordCombos <- Array<BoardWordCombo> // Empty. Holds all BoardWordCombos.
+ solved <- false; // Set game over to false.
 
  # Initialize the board.
  for each position:
   # Add board position.
-  BoardPosition n = new BoardPosition(row, col)
+  n <- new BoardPosition(row, col)
   # Initialize a heuristic to use when this board position is the final letter missing in a three-letter word.
-  n.twoThirdsHeuristic = 0
+  n.twoThirdsHeuristic <- 0
   # Initialize BoardPosition BoardWordCombos list.
   # Each board position will have between two and six BoardWordCombo elements in its list.
-  n.boardWordCombos = []
+  n.boardWordCombos <- []
   # Add BoardPosition to board list.
   board[i][j].add(n)
  
@@ -36,14 +36,14 @@ for numGame in range(1, 3):
  # Each position has up to six word combinations that may be formed.
  for each position:
   if row < 3: // Rows 0-2 have down-facing combos.
-   threeBoardPositions[] = getThreeBoardPositions(row, col, "down")
-   BoardWordCombo bwc = new BWC(threeBoardPositions, row, col)
+   threeBoardPositions[] <- getThreeBoardPositions(row, col, "down")
+   bwc <- new BoardWordCombo(threeBoardPositions, row, col)
    boardWordCombos.add(bwc)
    for each bp in threeBoardPositions:
     bp.boardWordCombos.add(bwc)
   if col < 3: // Cols 0-2 have across-facing combos.
-   threeBoardPositions[] = getThreeBoardPositions(row, col, "across")
-   BoardWordCombo bwc = new BWC(threeBoardPositions, row, col)
+   threeBoardPositions[] <- getThreeBoardPositions(row, col, "across")
+   bwc <- new BoardWordCombo(threeBoardPositions, row, col)
    boardWordCombos.add(bwc)
    for each bp in threeBoardPositions:
     bp.boardWordCombos.add(bwc)
@@ -55,12 +55,12 @@ for numGame in range(1, 3):
  # Solve loop
  outerloop:
  while !solved && boardPositionsQueue.size() != 0:
-   BoardPosition TopBp <- boardPositionsQueue.remove()
-   BoardPosition TopBp.getLetter()
-   ChangedBp = [] # Unique set
+   TopBp <- boardPositionsQueue.remove()
+   TopBp.getLetter()
+   ChangedBp <- [] # Unique list.
    for bwc in TopBp.boardWordCombos:
      # Check each bwc in board position's boardWordCombos list.
-     solved = bwc.isSolved()
+     solved <- bwc.isSolved()
      if solved:
       endGame()
       break outerloop
@@ -69,7 +69,7 @@ for numGame in range(1, 3):
        bp.boardWordCombos.remove(bp)
        ChangedBp.add(bp) # Add bp needing to be re-sorted in queue.
      if bwc.oneLetterRemaining():
-      bwc.lastLetter.twoThirdsHeuristic = 5
+      bwc.lastLetter.twoThirdsHeuristic <- 5
       ChangedBp.add(bwc.lastLetter) # Add bp needing to be re-sorted in queue.
    # Re-sort any board positions needing to be updated in queue.
    boardPositionsQueue.re_sort(ChangedBp)
