@@ -19,16 +19,12 @@ for numGame in range(1, 3):
  solved <- false; // Set game over to false.
 
  # Initialize the board.
+ # Each board position will have between two and six BoardWordCombo instances in its list.
  for each position:
-  # Add board position.
-  n <- new BoardPosition(row, col)
-  # Initialize a heuristic to use when this board position is the final letter missing in a three-letter word.
-  n.twoThirdsHeuristic <- 0
-  # Initialize BoardPosition BoardWordCombos list.
-  # Each board position will have between two and six BoardWordCombo elements in its list.
+  n <- new BoardPosition(row, col) # Generate new board position.
+  n.twoThirdsHeuristic <- 0 # Initialize a two-thirds heuristic for position.
   n.boardWordCombos <- []
-  # Add BoardPosition to board list.
-  board[row][col].add(n)
+  board[row][col].add(n) # Add BoardPosition to board list.
  
  # Initialize boardWordCombos global variable.
  # For each new BoardWordCombo, add three BoardPositions.
