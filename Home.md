@@ -62,12 +62,12 @@ for numGame in range(1, 3):
      if solved:
       break # Break for-loop
      if !bwc.isLegitimateWordPart()
-      for bp in bwc.letters:
+      for bp in bwc.positions:
        bp.boardWordCombos.remove(bp)
        ChangedBp.add(bp) # Add bp needing to be re-sorted in queue.
-     if bwc.oneLetterRemaining():
-      bwc.lastLetter.twoThirdsHeuristic <- 5
-      ChangedBp.add(bwc.lastLetter) # Add bp needing to be re-sorted in queue.
+     if bwc.onePositionRemaining():
+      bwc.lastPosition.twoThirdsHeuristic <- 5
+      ChangedBp.add(bwc.lastPosition) # Add bp needing to be re-sorted in queue.
    if solved:
     endGame() # Game is over. Print end game message.
    else:
