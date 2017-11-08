@@ -23,7 +23,7 @@ for numGame in range(1, 3):
 
  # Initialize the board.
  # Each board position will have between two and six BoardWordCombo instances in its list.
- for each position:
+ for each position(row=0-4, col=0-4):
   n <- new BoardPosition(row, col) # Generate new board position.
   n.twoThirdsHeuristic <- 0 # Initialize a two-thirds heuristic for position.
   n.boardWordCombos <- []
@@ -33,7 +33,7 @@ for numGame in range(1, 3):
  # For each new BoardWordCombo, add three BoardPositions.
  # For each added BoardPosition, add the BoardWordCombo instance to BoardPosition's boardWordCombos array.
  # Each position has up to six word combinations that may be formed.
- for each position (row=0-4, col=0-4):
+ for each position(row=0-4, col=0-4):
   if row >= 3 and col >= 3:
     break # There are no BWCs to be formed in the bottom-left corner of board.
   if row < 3:
