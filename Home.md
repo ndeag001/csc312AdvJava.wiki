@@ -2,9 +2,12 @@ Welcome to the csc312AdvJava wiki!
 
 Pseudo code.
 ```
+# Get words and create two hash maps for word and word-parts lookups.
 words <- getWords()
 WordsHashMap <- words // Holds all words.
 wordPartsHashMap <- words // Holds permutations of all words.
+
+# Create a compare function for priority queue, to sort which position to try next.
 PriorityQueue.compare <- function(BoardPosition p1, BoardPosition p2) {
  int score_p1 <- p1.numWordCombos + p1.twoThirdsHeuristic
  int score_p2 <- p2.numWordCombos + p2.twoThirdsHeuristic
