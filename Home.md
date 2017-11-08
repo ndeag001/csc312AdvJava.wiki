@@ -48,7 +48,7 @@ for numGame in range(1, 3):
    for each bp in threeBoardPositions:
     bp.boardWordCombos.add(bwc)
 
- # Initialize and fill the priority queue.
+ # Fill priority queue with the 25 board positions.
  for BoardPosition bp in board:
   boardPositionsQueue.add(bp)
  
