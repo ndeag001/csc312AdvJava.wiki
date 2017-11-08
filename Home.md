@@ -28,25 +28,30 @@ for numGame in range(1, 3):
   # Each board position will have between two and six BoardWordCombo elements in its list.
   n.boardWordCombos <- []
   # Add BoardPosition to board list.
-  board[i][j].add(n)
+  board[row][col].add(n)
  
  # Initialize boardWordCombos global variable.
  # For each new BoardWordCombo, add three BoardPositions.
  # For each added BoardPosition, add the BoardWordCombo instance to BoardPosition's boardWordCombos array.
  # Each position has up to six word combinations that may be formed.
- for each position:
-  if row < 3: // Rows 0-2 have down-facing combos.
-   threeBoardPositions[] <- getThreeBoardPositions(row, col, "down")
-   bwc <- new BoardWordCombo(threeBoardPositions, row, col)
-   boardWordCombos.add(bwc)
-   for each bp in threeBoardPositions:
-    bp.boardWordCombos.add(bwc)
-  if col < 3: // Cols 0-2 have across-facing combos.
-   threeBoardPositions[] <- getThreeBoardPositions(row, col, "across")
-   bwc <- new BoardWordCombo(threeBoardPositions, row, col)
-   boardWordCombos.add(bwc)
-   for each bp in threeBoardPositions:
-    bp.boardWordCombos.add(bwc)
+ outerloop: # Define an outer loop to break out to.
+ for each row=0-4:
+  for each col=0-4:
+   if row >= 3 and col >= 3:
+    break outerloop # There are no BWCs to be formed in the bottom-left corner of board.
+   newBoardWordCombos <- [] # Initialize empty list.
+   if row < 3: // Rows 0-2 have down-facing combos.
+    threeBoardPositions[] <- getThreeBoardPositions(row, col, "down")
+    bwc <- new BoardWordCombo(threeBoardPositions) # Generate BWC with three positions.
+    newBoardWordCombos.add(bwc)
+   if col < 3: // Cols 0-2 have across-facing combos.
+    threeBoardPositions[] <- getThreeBoardPositions(row, col, "across")
+    bwc <- new BoardWordCombo(threeBoardPositions) # Generate BWC with three positions.
+    newBoardWordCombos.add(bwc)
+   for each bwc in newBoardWordCombos:
+    boardWordCombos.add(bwc) # Add to global list of BWCs.
+    for each bp in newBoardPositions:
+     bp.boardWordCombos.add(bwc) # For each position instance, add bwc to position's internal bwc list.
 
  # Fill priority queue with the 25 board positions.
  for BoardPosition bp in board:
