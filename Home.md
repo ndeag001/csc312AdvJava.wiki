@@ -69,7 +69,7 @@ for numGame in range(1, 3):
       bwc.lastPosition.twoThirdsHeuristic <- 5
       ChangedBp.add(bwc.lastPosition) # Add bp needing to be re-sorted in queue.
    if solved:
-    endGame() # Game is over. Print end game message.
+    endGame(numGame, bwc) # Game is over. Print end game message using final bwc.
    else:
     # Re-sort any board positions which have new queue scores
     # and continue the game.
