@@ -60,6 +60,7 @@ for numGame in range(1, 3):
    BoardPosition TopBp.getLetter()
    ChangedBp = [] # Unique set
    for bwc in TopBp.boardWordCombos:
+     # Check each bwc in board position's boardWordCombos list.
      solved = bwc.isSolved()
      if solved:
       endGame()
@@ -73,6 +74,7 @@ for numGame in range(1, 3):
       ChangedBp.add(bwc.lastLetter) # Add bp needing to be re-sorted in queue.
    # Re-sort any board positions needing to be updated in queue.
    boardPositionsQueue.re_sort(ChangedBp)
+
 
 ```
 Sample final output of a game that is complete.
