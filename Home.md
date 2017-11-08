@@ -16,9 +16,9 @@ PriorityQueue.compare <- function(BoardPosition p1, BoardPosition p2) {
 
 # Game loop
 for numGame in range(1, 3):
- board <- BoardPosition[5][5] // Empty. Array to hold board positions.
+ board <- BoardPosition[5][5] // Empty. Holds all BoardPosition instances.
  boardPositionsQueue <- new PriorityQueue<BoardPosition>(25) // Empty. Size = 25.
- boardWordCombos <- Array<BoardWordCombo> // Empty. Holds all BoardWordCombos.
+ boardWordCombos <- BoardWordCombo[] // Empty. Holds all BoardWordCombo instances.
  solved <- false; // Set game over to false.
 
  # Initialize the board.
