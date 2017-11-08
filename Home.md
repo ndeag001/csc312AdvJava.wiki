@@ -52,7 +52,6 @@ for numGame in range(1, 3):
   boardPositionsQueue.add(bp)
  
  # Solve loop
- outerloop:
  while !solved && boardPositionsQueue.size() != 0:
    TopBp <- boardPositionsQueue.remove()
    TopBp.getLetter()
@@ -61,8 +60,7 @@ for numGame in range(1, 3):
      # Check each bwc in board position's boardWordCombos list.
      solved <- bwc.isSolved()
      if solved:
-      endGame()
-      break outerloop
+      break # Break for-loop
      if !bwc.isLegitimateWordPart()
       for bp in bwc.letters:
        bp.boardWordCombos.remove(bp)
@@ -70,8 +68,12 @@ for numGame in range(1, 3):
      if bwc.oneLetterRemaining():
       bwc.lastLetter.twoThirdsHeuristic <- 5
       ChangedBp.add(bwc.lastLetter) # Add bp needing to be re-sorted in queue.
-   # Re-sort any board positions needing to be updated in queue.
-   boardPositionsQueue.re_sort(ChangedBp)
+   if solved:
+    endGame() # Game is over. Print end game message.
+   else:
+    # Re-sort any board positions which have new queue scores
+    # and continue the game.
+    boardPositionsQueue.re_sort(ChangedBp)
 
 
 ```
