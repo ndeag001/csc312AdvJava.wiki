@@ -14,7 +14,7 @@ Comparator<BoardPosition> BoardComparator.compare = function(BoardPosition p1, B
 # Game loop
 for numGame in range(1, 3):
  BoardPosition board[5][5]; // To hold board.
- PriorityQueue<BoardPosition> boardPositionsQueue;
+ PriorityQueue<BoardPosition> boardPositionsQueue =  new PriorityQueue<BoardPosition>(25, BoardComparator);
  Array<BoardWordCombo> boardWordCombos; // To hold all BoardWordCombos
  solved = false; // To hold boolean game over.
 
