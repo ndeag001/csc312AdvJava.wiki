@@ -5,91 +5,75 @@ Pseudo code.
 words <- getWords()
 WordsHashMap <- words // To hold all words.
 wordPartsHashMap <- words // To hold all iterations of words.
-Comparator<BoardPosition> c; // For priority queue to decide which position to reveal.
-
-# Initialize compare function.
-BoardComparator.compare = function(BoardPosition p1, BoardPosition p2) {
+Comparator<BoardPosition> BoardComparator.compare = function(BoardPosition p1, BoardPosition p2) {
  int score_p1 = p1.numWordCombos + p1.twoThirdsHeuristic
  int score_p2 = p2.numWordCombos + p2.twoThirdsHeuristic
  return (score_p1 > score_p2) ? -1 : 1;
 }
 
 # Game loop
-for (numGame in range(1, 3)) {
+for numGame in range(1, 3):
  BoardPosition board[5][5]; // To hold board.
  PriorityQueue<BoardPosition> boardPositionsQueue;
- ArrayList<BoardWordCombo> boardWordCombos; // To hold all BoardWordCombos
+ Array<BoardWordCombo> boardWordCombos; // To hold all BoardWordCombos
  solved = false; // To hold boolean game over.
 
  # Initialize the board.
- for (row=0 to row=4) {
-  for (col=0 to col=4) {
-   BoardPosition n = new BoardPosition(row, col)
-   # Initialize a heuristic to use when this board position is the final letter missing in a three-letter word.
-   # Will be set to five to increase queue score.
-   n.twoThirdsHeuristic = 0
-   # Initialize BoardPosition BoardWordCombos list.
-   # Each board position will have between two and six BoardWordCombo elements in its list.
-   n.boardWordCombos = []
-   # Add BoardPosition to board list.
-   board[i][j].add(n)
- }}  
+ for each position:
+  # Add board position.
+  BoardPosition n = new BoardPosition(row, col)
+  # Initialize a heuristic to use when this board position is the final letter missing in a three-letter word.
+  n.twoThirdsHeuristic = 0
+  # Initialize BoardPosition BoardWordCombos list.
+  # Each board position will have between two and six BoardWordCombo elements in its list.
+  n.boardWordCombos = []
+  # Add BoardPosition to board list.
+  board[i][j].add(n)
+ 
 
  # Initialize boardWordCombos global variable.
  # For each new BoardWordCombo, add three BoardPositions.
  # For each added BoardPosition, add the BoardWordCombo instance to BoardPosition's boardWordCombos array.
  # Each position has up to six word combinations that may be formed.
- for (row=0 to row=4) {
-  for (col=0 to col=4) {
-   if (row < 3) { // Rows 0-2 have down-facing combos.
-    BoardPosition bp1 = board[row][col].get(0)
-    BoardPosition bp2 = board[row+1][col].get(0)
-    BoardPosition bp3 = board[row+2][col].get(0)
-    BoardWordCombo bwc = new BWC(bp1, bp2, bp3, row, col)
-    boardWordCombos.add(bwc)
-    bp1.boardWordCombos.add(bwc)
-    bp2.boardWordCombos.add(bwc)
-    bp3.boardWordCombos.add(bwc)
-   }
-   if (col < 3) { // Cols 0-2 have across-facing combos.
-    BoardPosition bp4 = board[row][col].get(0)
-    BoardPosition bp5 = board[row][col+1].get(0)
-    BoardPosition bp6 = board[row][col+2].get(0)
-    BoardWordCombo bwc = new BWC(bp4, bp5, bp6, row, col)
-    boardWordCombos.add(bwc)
-    bp4.boardWordCombos.add(bwc)
-    bp5.boardWordCombos.add(bwc)
-    bp6.boardWordCombos.add(bwc)
-   }
- }}
+ for each position:
+  if row < 3: // Rows 0-2 have down-facing combos.
+   threeBoardPositions[] = getThreeBoardPositions(row, col, "down")
+   BoardWordCombo bwc = new BWC(threeBoardPositions, row, col)
+   boardWordCombos.add(bwc)
+   for each bp in threeBoardPositions:
+    bp.boardWordCombos.add(bwc)
+  if col < 3: // Cols 0-2 have across-facing combos.
+   threeBoardPositions[] = getThreeBoardPositions(row, col, "across")
+   BoardWordCombo bwc = new BWC(threeBoardPositions, row, col)
+   boardWordCombos.add(bwc)
+   for each bp in threeBoardPositions:
+    bp.boardWordCombos.add(bwc)
 
  # Initialize and fill the priority queue.
- for (BoardPosition bp : board) {
+ for BoardPosition bp in board:
   boardPositionsQueue.add(bp)
- }
  
  # Solve loop
  outerloop:
- while (!solved && boardPositionsQueue.size() > 0)
+ while !solved && boardPositionsQueue.size() != 0:
    BoardPosition TopBp <- boardPositionsQueue.remove()
    BoardPosition TopBp.getLetter()
    ChangedBp = [] # Unique set
-   for (bwc : TopBp.boardWordCombos)
+   for bwc in TopBp.boardWordCombos:
      solved = bwc.isSolved()
-     if (solved) {
+     if solved:
       endGame()
       break outerloop
-     if (!bwc.isLegitimateWordPart())
-      for (bp : bwc.letters)
+     if !bwc.isLegitimateWordPart()
+      for bp in bwc.letters:
        bp.boardWordCombos.remove(bp)
-       ChangedBp.add(bp) # Create a list of BoardPositions which need to be re-sorted in queue.
-     if (bwc.oneLetterRemaining())
+       ChangedBp.add(bp) # Add bp needing to be re-sorted in queue.
+     if bwc.oneLetterRemaining():
       bwc.lastLetter.twoThirdsHeuristic = 5
-      ChangedBp.add(bwc.lastLetter)
-   # Re-sort queue score of changed board positions.
+      ChangedBp.add(bwc.lastLetter) # Add bp needing to be re-sorted in queue.
+   # Re-sort any board positions needing to be updated in queue.
    boardPositionsQueue.re_sort(ChangedBp)
- 
-}
+
 ```
 Sample final output of a game that is complete.
 Numbers represent remaining # of board word combos that may be formed for a given position. "o6" is 1 bwc + 5 bonus points for being the last letter missing in the word "zoo".
